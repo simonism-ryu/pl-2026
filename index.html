@@ -100,16 +100,25 @@ h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
 .fig img{border:1px solid var(--line);background:#fff}
 .fig.narrow{max-width:840px}
 .fig figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-/* EC lens demo */
-.lens{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;margin-top:36px;padding:32px;border:1px solid var(--line);background:#fff}
-.lens svg{width:100%;height:auto;display:block}
-.lens .tval{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.lens .tval small{font-size:24px;font-weight:700;margin-left:2px}
-.lens .tlab{font-size:14px;color:var(--mute);margin-bottom:8px}
-.lens input[type=range]{width:100%;margin:28px 0 6px;accent-color:var(--accent);height:28px}
-.lens .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.lens .btn{margin-top:22px;padding:10px 18px;border:1.5px solid var(--ink);font-size:15px;font-weight:600}
-.lens .btn:hover{background:var(--ink);color:#fff}
+/* EC lens demo (실물 사진) */
+.ecx{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:center;margin-top:32px}
+.ecx-photo svg{width:100%;height:auto;display:block;background:#111}
+.ecx-cap{font-size:13px;color:var(--mute);margin-top:8px}
+.ecx .tlab{font-size:14px;color:var(--mute);margin-bottom:6px}
+.ecx .tval{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ecx .tval small{font-size:24px;font-weight:700;margin-left:2px}
+.ecx input[type=range]{width:100%;margin:26px 0 6px;accent-color:var(--accent);height:28px;touch-action:pan-y}
+.ecx .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.ecx .btn{margin-top:20px;padding:10px 18px;border:1.5px solid var(--ink);font-size:15px;font-weight:600}
+.ecx .btn:hover{background:var(--ink);color:#fff}
+.legend{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.legend li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.legend b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(3px)}
+.spec-t{width:100%;border-collapse:collapse;margin-top:28px;border-top:2px solid var(--ink);font-size:15px}
+.spec-t th{width:150px;text-align:left;font-weight:700;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-t td{color:var(--sub);padding:12px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.ecx{grid-template-columns:1fr;gap:24px}.cl,.cl-t{display:none}.cl-n circle{r:26px}}
+@media (max-width:640px){.ecx .tval{font-size:48px}.spec-t th{width:96px}}
 .flow{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin-top:40px}
 .flow::before{content:"";position:absolute;left:7px;right:7px;top:7px;border-top:2px solid var(--ink)}
 .flow div{position:relative;padding-top:28px;padding-right:8px;font-size:15px}
@@ -195,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 }
 /* responsive */
 @media (max-width:900px){
-  .two,.side,.side2,.lens,.loop{grid-template-columns:1fr;gap:32px}
+  .two,.side,.side2,.loop{grid-template-columns:1fr;gap:32px}
   .loop svg{max-width:300px;margin:0 auto}
   .flow{grid-template-columns:1fr;row-gap:12px}
   .flow::before{left:6px;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px solid var(--ink)}
@@ -228,8 +237,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   .match td{border:0;padding:2px 12px}
   .match td:first-child{width:100%}
   .spec b{font-size:24px}
-  .lens{padding:20px}
-  .lens .tval{font-size:48px}
   .road{grid-template-columns:1fr;row-gap:20px}
   .road::before{left:6px;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px solid var(--ink)}
   .road div{padding:0 0 0 28px}
@@ -333,44 +340,59 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <article class="prod" id="ec">
       <h3 class="rv">전기변색 글래스</h3>
       <p class="meta rv">2018 ~ 2020 · 한국오지케이 연구소 · 기구 설계 책임</p>
-      <div class="spec rv">
-        <div><b>34g</b>배터리 포함</div>
-        <div><b>46~10%</b>투과율 가변</div>
-        <div><b>IPX4</b>방수</div>
-        <div><b>5,900만원</b>와디즈 펀딩</div>
-      </div>
-
-      <div class="lens rv" id="lens">
-        <svg viewBox="0 0 600 240" role="img" aria-label="투과율에 따라 짙어지는 전기변색 렌즈">
-          <defs>
-            <clipPath id="lensClip">
-              <path d="M78 70 Q78 52 98 52 L262 52 Q282 52 280 74 L270 160 Q266 192 232 192 L132 192 Q96 192 88 160 Z"/>
-              <path d="M522 70 Q522 52 502 52 L338 52 Q318 52 320 74 L330 160 Q334 192 368 192 L468 192 Q504 192 512 160 Z"/>
-            </clipPath>
-          </defs>
-          <g stroke="#1b1d1f" stroke-width="1.5" fill="none" opacity=".55">
-            <circle cx="420" cy="104" r="26" stroke="#0F5C6E"/>
-            <polyline points="40,178 120,120 168,150 232,96 300,160 360,118 430,166 500,112 560,170"/>
-            <line x1="20" y1="178" x2="580" y2="178"/>
-            <line x1="60" y1="200" x2="540" y2="200" stroke-dasharray="4 6"/>
-          </g>
-          <g clip-path="url(#lensClip)"><rect id="tintRect" x="0" y="0" width="600" height="240" fill="#13262b" fill-opacity=".51"/></g>
-          <g stroke="#1b1d1f" stroke-width="5" fill="none" stroke-linejoin="round">
-            <path d="M78 70 Q78 52 98 52 L262 52 Q282 52 280 74 L270 160 Q266 192 232 192 L132 192 Q96 192 88 160 Z"/>
-            <path d="M522 70 Q522 52 502 52 L338 52 Q318 52 320 74 L330 160 Q334 192 368 192 L468 192 Q504 192 512 160 Z"/>
-            <path d="M280 78 Q300 64 320 78"/>
-            <path d="M78 66 L16 58"/><path d="M522 66 L584 58"/>
-          </g>
-        </svg>
-        <div>
+            <div class="ecx rv" id="lens">
+        <div class="ecx-photo">
+          <svg viewBox="0 0 1500 700" role="img" aria-label="직접 설계한 전기변색 글래스 실물 사진. 왼쪽 렌즈 투과율을 조절할 수 있음">
+            <defs>
+              <clipPath id="lensL"><polygon points="682,414 673,429 658,446 643,455 630,461 607,467 588,469 537,469 526,468 479,460 457,453 442,445 425,429 416,416 409,401 403,380 397,346 391,299 390,272 396,246 414,224 456,218 546,217 594,221 654,232 660,234 680,246 695,260 700,267 706,279 710,296 709,318 703,349 695,380"/></clipPath>
+            </defs>
+            <image href="assets/ec-photo.jpg" x="0" y="0" width="1500" height="700"/>
+            <g clip-path="url(#lensL)">
+              <rect id="tintMul" x="380" y="200" width="340" height="280" fill="rgb(255,255,255)" style="mix-blend-mode:multiply"/>
+              <rect id="tintCol" x="380" y="200" width="340" height="280" fill="#16323a" fill-opacity="0"/>
+            </g>
+            <g class="cl" fill="none" stroke="#1b1d1f" stroke-width="2.2">
+              <circle cx="560" cy="340" r="7" fill="#fff"/><polyline points="560,340 330,150 30,150"/>
+              <circle cx="346" cy="242" r="7" fill="#fff"/><polyline points="346,242 300,290 30,290"/>
+              <circle cx="1000" cy="340" r="7" fill="#1b1d1f" stroke="#fff"/><polyline points="1000,340 1200,580 1470,580" stroke="#fff"/>
+            </g>
+            <g class="cl-t" font-size="34" font-weight="600">
+              <text x="30" y="136" fill="#1b1d1f">EC 렌즈 셀 · 투과율 46~10%</text>
+              <text x="30" y="276" fill="#1b1d1f">템플: 배터리 · PCB</text>
+              <text x="1470" y="566" fill="#fff" text-anchor="end">실제 촬영: 어두운 상태</text>
+            </g>
+            <g class="cl-n" font-size="26" font-weight="700" text-anchor="middle">
+              <circle cx="560" cy="340" r="20" fill="#0F5C6E"/><text x="560" y="349" fill="#fff">1</text>
+              <circle cx="346" cy="242" r="20" fill="#0F5C6E"/><text x="346" y="251" fill="#fff">2</text>
+              <circle cx="1000" cy="340" r="20" fill="#fff"/><text x="1000" y="349" fill="#0F5C6E">3</text>
+            </g>
+          </svg>
+          <p class="ecx-cap">실물 사진 · 왼쪽 렌즈 투과율을 조절해 오른쪽(어두운 상태 실사)과 비교</p>
+        </div>
+        <div class="ecx-ctl">
           <p class="tlab">렌즈 투과율</p>
           <p class="tval"><span id="tNum">46</span><small>%</small></p>
-          <label for="tRange" class="hint" style="display:block">슬라이더를 움직이거나 버튼을 눌러 보세요</label>
-          <input id="tRange" type="range" min="0" max="36" step="1" value="0" aria-label="투과율 조절, 46%에서 10%">
-          <div class="ends"><span>46% 밝게</span><span>10% 어둡게</span></div>
+          <input id="tRange" type="range" min="0" max="36" step="1" value="0" aria-label="왼쪽 렌즈 투과율 조절, 46%에서 10%">
+          <div class="ends"><span>46% 밝은 상태</span><span>10% 어두운 상태</span></div>
           <button class="btn" id="tBtn" type="button">버튼 한 번으로 전환</button>
+          <ol class="legend">
+            <li><b>1</b>EC 렌즈 셀, 투과율 46~10% 가변</li>
+            <li><b>2</b>템플 안 배터리 · PCB · 슬라이드 스위치</li>
+            <li><b>3</b>어두운 상태 실사</li>
+          </ol>
         </div>
       </div>
+      <table class="spec-t rv">
+        <tbody>
+          <tr><th>구동 방식</th><td>EC · TN · Guest-host 방식 기구 설계</td></tr>
+          <tr><th>투과율</th><td>46~10% 가변</td></tr>
+          <tr><th>무게</th><td>34g, 배터리 포함</td></tr>
+          <tr><th>방수</th><td>IPX4</td></tr>
+          <tr><th>조작</th><td>버튼 한 번으로 전환, 자동 · 수동 모드</td></tr>
+          <tr><th>설계 범위</th><td>렌즈 · 배터리 사양 선정, 부품도 · BOM · 사양서, 신뢰성 시험, Pilot 제작</td></tr>
+          <tr><th>결과</th><td>특허 등록, 와디즈 펀딩 5,900만원</td></tr>
+        </tbody>
+      </table>
 
       <figure class="fig narrow rv"><img src="assets/ec-exploded.jpg" width="1297" height="792" alt="전기변색 글래스 분해도" loading="lazy"><figcaption>분해도: 렌즈 · 배터리 · PCB · FPCB가 좁은 안경테 안에 함께 들어가는 구조</figcaption></figure>
       <div class="flow rv" aria-label="출시까지의 단계">
@@ -579,9 +601,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     tr.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
 
-  /* 4. 전기변색 렌즈: 투과율 46% ~ 10% */
-  var range=$('#tRange'), num=$('#tNum'), rect=$('#tintRect'), btn=$('#tBtn'), cur=46;
-  function setT(T){cur=T;var r=Math.round(T);num.textContent=r;range.value=46-r;rect.setAttribute('fill-opacity',((100-T)/100*0.95).toFixed(3))}
+  /* 4. 전기변색 렌즈(실물 사진): 왼쪽 렌즈 투과율 46% ~ 10% */
+  var range=$('#tRange'), num=$('#tNum'), mul=$('#tintMul'), col=$('#tintCol'), btn=$('#tBtn'), cur=46;
+  function setT(T){cur=T;var r=Math.round(T);num.textContent=r;range.value=46-r;
+    var k=(46-T)/36, f=1-0.80*k, v=Math.round(255*f);
+    mul.setAttribute('fill','rgb('+Math.round(v*(1-0.05*k))+','+v+','+Math.min(255,Math.round(v*(1+0.04*k)))+')');
+    col.setAttribute('fill-opacity',(0.10*k).toFixed(3));}
   range.addEventListener('input',function(){setT(46-Number(range.value))});
   btn.addEventListener('click',function(){var to=cur>28?10:46;tween(cur,to,900,setT)});
   setT(46);
